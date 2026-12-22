@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Road Accident Blackspot Predictor - Punjab</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header id="top"><div class="brand">🚧 Road Accident Blackspot Predictor <span class="tag">Punjab</span></div>
+<nav id="nav" class="hidden"><button data-p="home" class="on">Home</button><button data-p="dash">Dashboard</button>
+<button data-p="pred">Predict</button><button data-p="model">Model</button><button id="logout">Logout</button></nav></header>
+
+<main>
+<section id="login" class="page show"><div class="card login">
+<h2>Sign In</h2><label>Username</label><input id="u" value="admin"><label>Password</label><input id="pw" type="password" value="1234">
+<button class="primary" id="loginBtn">Login</button><p class="note">Demo login: <b>admin / 1234</b> (POST /api/auth/login)</p><p id="lerr" class="err"></p></div></section>
+
+<section id="home" class="page"><div class="hero"><h1>Identify and Predict High-Risk Road Zones</h1>
+<p>Interactive blackspot map and Low / Medium / High risk prediction built from historical road-accident data (Punjab).</p>
+<button class="primary" data-go="dash">View Map</button> <button class="ghost" data-go="pred">Predict Risk</button></div>
+<div class="grid3"><div class="card"><h3>Blackspot Map</h3><p>Colour-coded markers for accident-prone spots.</p></div>
+<div class="card"><h3>Risk Prediction</h3><p>Random Forest estimate for chosen time, weather and road conditions.</p></div>
+<div class="card"><h3>Insights</h3><p>Charts by time of day, weather, road type and severity.</p></div></div>
+<p class="note center">Predictions are analytical estimates, not guaranteed safety statements.</p></section>
+
+<section id="dash" class="page">
+<div class="filters card"><label>District / city <select id="fCity"><option value="">Whole Punjab</option></select></label>
+<label class="chk"><input type="checkbox" id="fShowCities" checked> Show Punjab cities</label>
+<label>Risk level <select id="fRisk"><option value="">All</option><option>High</option><option>Medium</option><option>Low</option></select></label>
+<label>Road type <select id="fRoad"><option value="">All</option><option>highway</option><option>urban</option><option>rural</option></select></label>
+<label>Dominant weather <select id="fWeather"><option value="">All</option><option>clear</option><option>rain</option><option>fog</option></select></label>
+<button class="ghost" id="fit">Fit map to data</button></div>
+<div class="cards4"><div class="card kpi"><b id="kTotal">-</b><span>Total accidents</span></div><div class="card kpi"><b id="kHigh" class="c-high">-</b><span>High-risk spots</span></div>
+<div class="card kpi"><b id="kMed" class="c-med">-</b><span>Medium-risk</span></div><div class="card kpi"><b id="kLow" class="c-low">-</b><span>Low-risk</span></div></div>
+<div id="cityInfo" class="card info">Select a city to see the nearest accident hotspots in the dataset.</div>
+<div class="split"><div class="card"><div id="map"></div><p class="note"><span class="dot r"></span>High <span class="dot a"></span>Medium <span class="dot g"></span>Low - click a marker for details. Each coloured circle is a ~2 km grid cell of recorded accidents. <span class="dot b"></span>Blue pins = Punjab cities (reference only). Accident records in this dataset cover the Chandigarh region; other cities have no records in it.</p></div>
+<div class="card"><h3>Accidents by time of day</h3><div id="cTime" class="bars"></div>
+<h3>Top blackspots</h3><ol id="topList" class="toplist"></ol></div></div>
+<div class="grid3"><div class="card"><h3>By weather</h3><div id="cWeather" class="hb"></div></div>
+<div class="card"><h3>By road type</h3><div id="cRoad" class="hb"></div></div>
+<div class="card"><h3>By severity</h3><div id="cSev" class="hb"></div></div></div>
+<div class="card"><h3>Punjab state-level accidents by weather, 2016 (MoRTH)</h3><div id="cState" class="hb"></div></div>
+</section>
+
+<section id="pred" class="page"><div class="split"><div class="card"><h3>Risk Prediction</h3>
+<label>Time of day <input type="time" id="pTime" value="22:00"></label>
+<label>Weather <select id="pWeather"><option value="clear">Clear</option><option value="rain">Rain</option><option value="fog" selected>Fog</option></select></label>
+<label>Road type <select id="pRoad"><option value="highway" selected>National / State Highway</option><option value="urban">Urban road</option><option value="rural">Rural road</option></select></label>
+<label>Lanes <select id="pLanes"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+<label>Day type <select id="pWeekend"><option value="0">Weekday</option><option value="1">Weekend</option></select></label>
+<label>Temperature (&deg;C) <input type="number" id="pTemp" value="12"></label>
+<label>Compare with hotspot (optional) <select id="pSpot"><option value="">None</option></select></label>
+<button class="primary" id="predBtn">Predict Risk</button></div>
+<div class="card"><h3>Prediction Result</h3><div id="badge" class="badge">-</div><div id="probs"></div><p id="spotInfo" class="note"></p>
+<p class="note">Output of the trained Random Forest model (see Model page for accuracy).</p></div></div></section>
+
+<section id="model" class="page"><div class="card"><h3>Model performance (20% held-out test set)</h3><table id="mTable"></table>
+<p class="note" id="mNote"></p></div>
+<div class="split"><div class="card"><h3>Confusion matrix - Random Forest</h3><table id="cm"></table></div>
+<div class="card"><h3>Top features (Random Forest)</h3><div id="fi" class="hb"></div></div></div></section>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="cities.js"></script>
+<script src="app.js"></script></body></html>

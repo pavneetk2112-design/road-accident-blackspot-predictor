@@ -1,0 +1,93 @@
+{
+  "total": 2577,
+  "by_time_bucket": {
+    "0-3": 320,
+    "3-6": 328,
+    "6-9": 324,
+    "9-12": 308,
+    "12-15": 315,
+    "15-18": 345,
+    "18-21": 320,
+    "21-24": 317
+  },
+  "by_weather": {
+    "rain": 898,
+    "fog": 867,
+    "clear": 812
+  },
+  "by_road_type": {
+    "urban": 872,
+    "highway": 857,
+    "rural": 848
+  },
+  "by_severity": {
+    "minor": 1419,
+    "major": 780,
+    "fatal": 378
+  },
+  "by_cause": {
+    "poor road": 555,
+    "drunk driving": 532,
+    "distraction": 501,
+    "overspeeding": 501,
+    "weather": 488
+  },
+  "by_year": {
+    "2022": 809,
+    "2023": 806,
+    "2024": 732,
+    "2025": 230
+  },
+  "by_day": {
+    "Tuesday": 400,
+    "Monday": 399,
+    "Friday": 373,
+    "Wednesday": 355,
+    "Saturday": 354,
+    "Sunday": 350,
+    "Thursday": 346
+  },
+  "risk_class": {
+    "Medium": 1115,
+    "Low": 846,
+    "High": 616
+  },
+  "date_range": [
+    "2022-01-01",
+    "2025-04-15"
+  ],
+  "punjab_weather_2016": {
+    "Fine/Clear": {
+      "accidents": 5069,
+      "killed": 3810
+    },
+    "Mist/Foggy": {
+      "accidents": 825,
+      "killed": 602
+    },
+    "Cloudy": {
+      "accidents": 566,
+      "killed": 350
+    },
+    "Rainy": {
+      "accidents": 402,
+      "killed": 264
+    },
+    "Snowfall": {
+      "accidents": 0,
+      "killed": 0
+    },
+    "Hail/Sleet": {
+      "accidents": 0,
+      "killed": 0
+    },
+    "Dust Storm": {
+      "accidents": 69,
+      "killed": 39
+    },
+    "Others": {
+      "accidents": 21,
+      "killed": 12
+    }
+  }
+}

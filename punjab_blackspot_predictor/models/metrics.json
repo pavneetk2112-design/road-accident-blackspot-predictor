@@ -1,0 +1,74 @@
+{
+  "Logistic Regression": {
+    "accuracy": 0.6938,
+    "precision": 0.704,
+    "recall": 0.6938,
+    "f1": 0.6877
+  },
+  "Random Forest Classifier": {
+    "accuracy": 0.6841,
+    "precision": 0.6841,
+    "recall": 0.6841,
+    "f1": 0.6792
+  },
+  "confusion_matrix_rf": {
+    "labels": [
+      "Low",
+      "Medium",
+      "High"
+    ],
+    "matrix": [
+      [
+        158,
+        12,
+        0
+      ],
+      [
+        32,
+        121,
+        70
+      ],
+      [
+        2,
+        47,
+        74
+      ]
+    ]
+  },
+  "feature_importance_rf": [
+    {
+      "feature": "visibility_low",
+      "importance": 0.2109
+    },
+    {
+      "feature": "hour",
+      "importance": 0.1216
+    },
+    {
+      "feature": "visibility_high",
+      "importance": 0.118
+    },
+    {
+      "feature": "is_peak_hour",
+      "importance": 0.1103
+    },
+    {
+      "feature": "temperature",
+      "importance": 0.1081
+    },
+    {
+      "feature": "weather_clear",
+      "importance": 0.1001
+    },
+    {
+      "feature": "lanes",
+      "importance": 0.065
+    },
+    {
+      "feature": "weather_fog",
+      "importance": 0.0535
+    }
+  ],
+  "train_rows": 2061,
+  "test_rows": 516
+}
